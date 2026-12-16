@@ -8,6 +8,10 @@ Run it on your machine, from cron, or as a step in your existing data pipeline.
 
 *No ArrivalGuard account, no telemetry, no object downloads.*
 
+[Generate a configuration in your browser](https://arrivalguard.io/tools/s3-config-generator?utm_source=github&utm_medium=opensource&utm_campaign=s3_monitor)
+| [Download the v0.1.0 release](https://github.com/arrivalguard/s3-monitor/releases/tag/v0.1.0)
+| [Read the guides](https://arrivalguard.io/guides?utm_source=github&utm_medium=opensource&utm_campaign=s3_monitor)
+
 Looking for managed monitoring instead of running checks yourself? Explore
 [ArrivalGuard's interactive demo and early-access waitlist](https://arrivalguard.io/?utm_source=github&utm_medium=opensource&utm_campaign=s3_monitor).
 
@@ -22,6 +26,20 @@ Install the versioned release:
 go install github.com/arrivalguard/s3-monitor/cmd/arrivalguard@v0.1.0
 arrivalguard --help
 ```
+
+Use the [free S3 monitoring configuration generator](https://arrivalguard.io/tools/s3-config-generator?utm_source=github&utm_medium=opensource&utm_campaign=s3_monitor)
+to define one or more feeds, including local-time deadlines, weekdays, grace
+periods, filename patterns, minimum file counts and minimum object sizes.
+Download the resulting JSON as `feeds.json`. The generator needs no account or
+AWS connection; the configuration is generated in your browser.
+
+Run a check with your configured AWS CLI identity:
+
+```sh
+arrivalguard check --config feeds.json --json
+```
+
+Alternatively, create the configuration manually from the example below.
 
 Build from this repository instead:
 
@@ -86,6 +104,17 @@ FEED          DATE        STATUS       FILES  DETAIL
 daily-orders  2026-12-16  MISSING      0/2    no matching object keys found
 inventory     2026-12-16  OK           1/1    expected number of qualifying objects observed by deadline
 ```
+
+## When to use this tool
+
+- Confirm a vendor's daily S3 delivery before starting downstream ETL.
+- Catch a missing, incomplete or stale CSV/Parquet batch after its deadline.
+- Run a read-only delivery check from cron, Airflow or an existing pipeline
+  without deploying a new service.
+
+S3 object-created notifications are useful for files that arrive. A scheduled
+check also detects when nothing arrives. The CLI runs once per invocation;
+your scheduler is responsible for repeatedly invoking it and sending alerts.
 
 ## Automation
 
