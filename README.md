@@ -16,7 +16,14 @@ Looking for managed monitoring instead of running checks yourself? Explore
 Requirements: Go 1.27+ (use a maintained Go release), AWS CLI v2 on PATH,
 and an AWS identity permitted to list the relevant S3 prefix.
 
-Build from this repository:
+Install the versioned release:
+
+```sh
+go install github.com/arrivalguard/s3-monitor/cmd/arrivalguard@v0.1.0
+arrivalguard --help
+```
+
+Build from this repository instead:
 
 ```sh
 go build -o arrivalguard ./cmd/arrivalguard
