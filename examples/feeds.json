@@ -1,0 +1,27 @@
+{
+  "feeds": [
+    {
+      "name": "daily-orders",
+      "bucket": "example-data-bucket",
+      "prefix": "partners/orders/{date}/",
+      "pattern": "*.parquet",
+      "timezone": "America/New_York",
+      "deadline": "07:00",
+      "grace_minutes": 15,
+      "weekdays": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+      "min_count": 2,
+      "min_bytes": 1,
+      "region": "us-east-1"
+    },
+    {
+      "name": "inventory",
+      "bucket": "example-data-bucket",
+      "prefix": "inventory/",
+      "pattern": "snapshot.csv",
+      "timezone": "UTC",
+      "deadline": "12:00",
+      "min_count": 1,
+      "min_bytes": 100
+    }
+  ]
+}
